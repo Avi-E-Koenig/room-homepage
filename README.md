@@ -44,7 +44,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig/solutions)
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
 - Repository URL: [github.com/Avi-E-Koenig/room-homepage](https://github.com/Avi-E-Koenig/room-homepage)
 - Live Site URL: [avi-e-koenig.github.io/room-homepage](https://avi-e-koenig.github.io/room-homepage/)
 
