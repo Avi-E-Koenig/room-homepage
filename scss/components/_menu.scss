@@ -1,0 +1,55 @@
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
+
+// Modal mobile/tablet menu: a white bar across the top, the page dimmed below
+.c-menu {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  color: $black;
+  background-color: $white;
+  border: 0;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+
+  &::backdrop {
+    background-color: $overlay;
+  }
+
+  // Fade the menu in when it opens (closing is instant)
+  @starting-style {
+    &[open] {
+      opacity: 0;
+    }
+  }
+}
+
+// The page behind the open menu doesn't scroll
+html:has(.c-menu[open]) {
+  overflow: hidden;
+}
+
+.c-menu__bar {
+  display: flex;
+  gap: $space-400;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 6.875rem; // 110px
+  padding-inline: $space-300;
+
+  @include mq(tablet) {
+    padding-inline: $space-800;
+  }
+}
+
+// The design draws the × at 20% black (about 1.6:1, too faint to find);
+// grey #767676 passes 3:1 for icons and hover turns it black
+.c-menu__close {
+  // 32px target around the 16px icon, without moving it
+  padding: 0.5rem;
+  margin: -0.5rem;
+  color: $grey-600;
+}

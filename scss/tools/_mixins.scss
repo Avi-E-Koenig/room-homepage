@@ -9,6 +9,14 @@
   }
 }
 
+// Below a breakpoint, for the rare rule that only applies to smaller screens:
+// @include mq-below(desktop) { … }
+@mixin mq-below($name) {
+  @media (width < map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
 // Figma text presets. Letter-spacing stays in px, exactly as Figma gives it
 @mixin text-heading {
   // Preset 2 (mobile) → Preset 1 (tablet and up)

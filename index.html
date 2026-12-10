@@ -17,14 +17,35 @@
       crossorigin
     />
     <link rel="stylesheet" href="./build/css/main.css" />
+    <!-- Flags JS before first paint, so the no-JS nav fallback never flashes -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
     <script type="module" src="./build/js/carousel.js"></script>
+    <script type="module" src="./build/js/menu.js"></script>
 
     <title>Frontend Mentor | Room homepage</title>
   </head>
   <body>
     <header class="c-site-header">
+      <button
+        class="c-site-header__toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        data-menu-open
+        hidden
+      >
+        <img src="./images/icon-hamburger.svg" alt="" width="20" height="14" />
+      </button>
       <a class="c-site-header__logo" href="./">
-        <img src="./images/logo.svg" alt="room home" width="62" height="14" />
+        <img
+          class="c-site-header__logo-image"
+          src="./images/logo.svg"
+          alt="room home"
+          width="62"
+          height="14"
+        />
       </a>
       <nav class="c-site-header__nav c-nav" aria-label="Main">
         <ul class="c-nav__list">
@@ -34,6 +55,29 @@
           <li><a class="c-nav__link" href="#">Contact</a></li>
         </ul>
       </nav>
+
+      <!-- Mobile and tablet menu: a modal dialog, so focus stays inside, Escape
+           closes it and focus returns to the menu button -->
+      <dialog class="c-menu" aria-label="Menu" data-menu>
+        <div class="c-menu__bar">
+          <button class="c-menu__close" type="button" aria-label="Close menu" data-menu-close>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path
+                d="M14.364.222l1.414 1.414L9.414 8l6.364 6.364-1.414 1.414L8 9.414l-6.364 6.364-1.414-1.414L6.586 8 .222 1.636 1.636.222 8 6.586 14.364.222z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+          <nav class="c-menu__nav c-nav" aria-label="Main menu">
+            <ul class="c-nav__list">
+              <li><a class="c-nav__link" href="./" aria-current="page">Home</a></li>
+              <li><a class="c-nav__link" href="#">Shop</a></li>
+              <li><a class="c-nav__link" href="#">About</a></li>
+              <li><a class="c-nav__link" href="#">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </dialog>
     </header>
 
     <main>
