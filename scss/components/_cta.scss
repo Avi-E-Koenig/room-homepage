@@ -1,0 +1,26 @@
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
+
+// "Shop now" link with the long arrow. Mobile: arrow pushed to the right
+// edge; tablet and up: arrow right after the text.
+.c-cta {
+  display: flex;
+  flex-wrap: wrap; // at 200% text on a small screen the arrow drops below
+  gap: $space-300;
+  align-items: center;
+  justify-content: space-between;
+
+  @include text-cta;
+
+  @include mq(tablet) {
+    align-self: flex-start;
+  }
+
+  @include mq(desktop) {
+    gap: $space-400;
+  }
+}
+
+.c-cta__icon {
+  flex-shrink: 0;
+}

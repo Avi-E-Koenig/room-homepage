@@ -1,0 +1,15 @@
+// ITCSS object: the four-column desktop grid that the hero and the About
+// row share. At 1440px it gives the Figma columns 420 | 420 | 160 | 440:
+// the 160px column (10rem) is fixed for the two 80px slider buttons and
+// the other three share the rest in the design's proportions.
+// Below the desktop breakpoint everything stacks in one column.
+@use '../tools/mixins' as *;
+
+.o-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // never wider than the screen, even at 200% text
+
+  @include mq(desktop) {
+    grid-template-columns: minmax(0, 420fr) minmax(0, 420fr) 10rem minmax(0, 440fr);
+  }
+}

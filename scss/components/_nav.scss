@@ -1,0 +1,12 @@
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
+
+.c-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-200 $space-400;
+}
+
+.c-nav__link {
+  @include text-nav;
+}

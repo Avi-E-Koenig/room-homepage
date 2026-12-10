@@ -21,6 +21,64 @@
     <title>Frontend Mentor | Room homepage</title>
   </head>
   <body>
-    <main></main>
+    <header class="c-site-header">
+      <a class="c-site-header__logo" href="./">
+        <img src="./images/logo.svg" alt="room home" width="62" height="14" />
+      </a>
+      <nav class="c-site-header__nav c-nav" aria-label="Main">
+        <ul class="c-nav__list">
+          <li><a class="c-nav__link" href="./" aria-current="page">Home</a></li>
+          <li><a class="c-nav__link" href="#">Shop</a></li>
+          <li><a class="c-nav__link" href="#">About</a></li>
+          <li><a class="c-nav__link" href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="u-visually-hidden">Room: modern furniture for every space</h1>
+
+      <section class="c-hero o-grid" aria-label="Featured collections">
+        <div class="c-hero__media">
+          <img
+            class="c-hero__image"
+            src="./images/desktop-image-hero-1.jpg"
+            srcset="./images/mobile-image-hero-1.jpg 375w, ./images/desktop-image-hero-1.jpg 840w"
+            sizes="(min-width: 64em) 58vw, 100vw"
+            alt="White chairs around a wooden dining table with a bonsai on it"
+            width="840"
+            height="534"
+          />
+        </div>
+
+        <div class="c-hero__slides">
+          <div class="c-slide">
+            <h2 class="c-slide__title">Discover innovative ways to decorate</h2>
+            <p class="c-slide__text">
+              We provide unmatched quality, comfort, and style for property owners across the
+              country. Our experts combine form and function in bringing your vision to life. Create
+              a room in your own style with our collection and make your property a reflection of
+              you and what you love.
+            </p>
+            <a class="c-slide__cta c-cta" href="#">
+              Shop now
+              <svg
+                class="c-cta__icon"
+                width="40"
+                height="12"
+                viewBox="0 0 40 12"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M34.05 0l5.481 5.527h.008v.008L40 6l-.461.465v.063l-.062-.001L34.049 12l-.662-.668 4.765-4.805H0v-1h38.206l-4.82-4.86L34.05 0z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

@@ -1,0 +1,31 @@
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
+
+.c-slide {
+  display: flex;
+  flex-direction: column;
+  gap: $space-200;
+
+  @include mq(desktop) {
+    justify-self: center;
+    width: 100%;
+    max-width: 25rem;
+  }
+}
+
+.c-slide__title {
+  @include text-heading;
+}
+
+.c-slide__text {
+  color: $grey-600;
+}
+
+.c-slide__cta {
+  // On top of the 16px flex gap: 32px to the text on mobile, 24px from tablet up
+  margin-block-start: $space-200;
+
+  @include mq(tablet) {
+    margin-block-start: 0.5rem;
+  }
+}
