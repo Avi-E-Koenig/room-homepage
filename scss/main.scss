@@ -1,0 +1,6 @@
+// ITCSS: settings → tools → generic → elements → objects → components → utilities.
+// Each layer is more specific than the one before, so the @use order is the cascade order.
+// settings/ and tools/ output no CSS; the partials that need them @use them directly.
+@use 'generic/font-face';
+@use 'generic/reset';
+@use 'elements/page';

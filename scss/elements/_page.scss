@@ -1,0 +1,31 @@
+// ITCSS elements: bare HTML elements, no classes.
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
+
+body {
+  min-height: 100vh;
+  font-family: $font-family;
+  color: $black;
+  background-color: $grey-50;
+
+  @include text-body;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+// Tracked uppercase headings ("FURNITURE") can be wider than a 320px screen
+// at 200% text size; let them break instead of scrolling sideways
+h2 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+// One keyboard focus ring for the whole page; currentcolor keeps it
+// white over the photos and black on the white panels
+:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+}

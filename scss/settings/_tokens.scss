@@ -1,0 +1,32 @@
+// ITCSS settings: design tokens from the Figma variables and style-guide.md.
+// Sass variables only (no CSS output): nothing here changes at runtime.
+$white: #fff;
+$black: #000;
+$grey-50: #fafafa; // page background
+$grey-200: #d8d8d8; // image placeholder while a photo loads
+$grey-600: #767676; // body text: the design's grey-500 #a0a0a0 is 2.61:1, this is 4.54:1
+$grey-800: #454545; // slider button hover
+$overlay: rgb(0 0 0 / 50%); // behind the open mobile menu
+
+$font-family: 'League Spartan', sans-serif;
+$medium: 500;
+$semibold: 600;
+$bold: 700;
+
+// Figma spacing variables 200–800
+$space-200: 1rem; // 16px
+$space-300: 1.5rem; // 24px
+$space-400: 2rem; // 32px
+$space-600: 3rem; // 48px
+$space-700: 3.5rem; // 56px
+$space-800: 4rem; // 64px
+
+// Motion: the slider fades instead of sliding (only opacity animates)
+$fade-duration: 0.6s;
+
+// Breakpoints follow the Figma frames: 375 mobile, 768 tablet, 1440 desktop.
+// The side-by-side desktop layout starts at 1024px, where the text panel still fits.
+$breakpoints: (
+  tablet: 48em,
+  desktop: 64em,
+);

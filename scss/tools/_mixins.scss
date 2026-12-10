@@ -1,0 +1,59 @@
+// ITCSS tools: mixins only (no CSS output until included).
+@use 'sass:map';
+@use '../settings/tokens' as *;
+
+// Mobile-first media query: @include mq(tablet) { … }
+@mixin mq($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Figma text presets. Letter-spacing stays in px, exactly as Figma gives it
+@mixin text-heading {
+  // Preset 2 (mobile) → Preset 1 (tablet and up)
+  font-size: 2.5rem;
+  font-weight: $semibold;
+  line-height: 1;
+  letter-spacing: -2px;
+
+  @include mq(tablet) {
+    font-size: 3rem;
+    line-height: 0.9;
+  }
+}
+
+@mixin text-body {
+  // Preset 3 Medium
+  font-size: 1rem;
+  font-weight: $medium;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+@mixin text-nav {
+  // Preset 3 SemiBold
+  font-size: 1rem;
+  font-weight: $semibold;
+  line-height: 1;
+  letter-spacing: -0.7px;
+  text-transform: lowercase;
+}
+
+@mixin text-eyebrow {
+  // Preset 3 Bold
+  font-size: 1rem;
+  font-weight: $bold;
+  line-height: 1.4;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+}
+
+@mixin text-cta {
+  // Preset 4
+  font-size: 0.9375rem;
+  font-weight: $medium;
+  line-height: 1;
+  letter-spacing: 12.5px;
+  text-transform: uppercase;
+}
