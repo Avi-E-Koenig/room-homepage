@@ -9,4 +9,5 @@
 
 .c-nav__link {
   @include text-nav;
+  @include hover-bar;
 }

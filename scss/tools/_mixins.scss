@@ -65,3 +65,29 @@
   letter-spacing: 12.5px;
   text-transform: uppercase;
 }
+
+// Hover/focus marker from the active-states design: a 16×2px bar centred
+// under the link. It is always there and only its opacity changes, so
+// nothing shifts; currentcolor makes it white in the header, black in the menu.
+@mixin hover-bar {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    left: 50%;
+    width: 1rem;
+    height: 2px;
+    background-color: currentcolor;
+    opacity: 0;
+    translate: -50% 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}

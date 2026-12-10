@@ -21,6 +21,17 @@
   }
 }
 
+// Design: text and arrow turn grey on hover. #767676 instead of the design's
+// #a0a0a0, so the hovered text still passes 4.5:1
+.c-cta {
+  transition: color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $grey-600;
+  }
+}
+
 .c-cta__icon {
   flex-shrink: 0;
 }
