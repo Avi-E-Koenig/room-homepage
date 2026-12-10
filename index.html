@@ -17,6 +17,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="./build/css/main.css" />
+    <script type="module" src="./build/js/carousel.js"></script>
 
     <title>Frontend Mentor | Room homepage</title>
   </head>
@@ -38,7 +39,12 @@
     <main>
       <h1 class="u-visually-hidden">Room: modern furniture for every space</h1>
 
-      <section class="c-hero o-grid" aria-label="Featured collections">
+      <section
+        class="c-hero o-grid"
+        aria-roledescription="carousel"
+        aria-label="Featured collections"
+        data-carousel
+      >
         <div class="c-hero__media">
           <img
             class="c-hero__image"
@@ -48,11 +54,62 @@
             alt="White chairs around a wooden dining table with a bonsai on it"
             width="840"
             height="534"
+            data-carousel-image
+            data-state="active"
+          />
+          <img
+            class="c-hero__image"
+            src="./images/desktop-image-hero-2.jpg"
+            srcset="./images/mobile-image-hero-2.jpg 375w, ./images/desktop-image-hero-2.jpg 840w"
+            sizes="(min-width: 64em) 58vw, 100vw"
+            alt="A yellow chair and two pale chairs against a grey wall"
+            width="840"
+            height="534"
+            data-carousel-image
+            data-state="inactive"
+          />
+          <img
+            class="c-hero__image"
+            src="./images/desktop-image-hero-3.jpg"
+            srcset="./images/mobile-image-hero-3.jpg 375w, ./images/desktop-image-hero-3.jpg 840w"
+            sizes="(min-width: 64em) 58vw, 100vw"
+            alt="A black folding chair in a dark studio"
+            width="840"
+            height="534"
+            data-carousel-image
+            data-state="inactive"
           />
         </div>
 
+        <!-- Controls come before the slides, as the APG carousel pattern recommends -->
+        <div class="c-hero__controls c-slider-controls" data-carousel-controls hidden>
+          <button
+            class="c-slider-controls__button"
+            type="button"
+            aria-label="Previous slide"
+            data-carousel-prev
+          >
+            <img src="./images/icon-angle-left.svg" alt="" width="14" height="24" />
+          </button>
+          <button
+            class="c-slider-controls__button"
+            type="button"
+            aria-label="Next slide"
+            data-carousel-next
+          >
+            <img src="./images/icon-angle-right.svg" alt="" width="14" height="24" />
+          </button>
+        </div>
+
         <div class="c-hero__slides">
-          <div class="c-slide">
+          <div
+            class="c-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="1 of 3"
+            data-carousel-slide
+            data-state="active"
+          >
             <h2 class="c-slide__title">Discover innovative ways to decorate</h2>
             <p class="c-slide__text">
               We provide unmatched quality, comfort, and style for property owners across the
@@ -77,7 +134,73 @@
               </svg>
             </a>
           </div>
+          <div
+            class="c-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 3"
+            data-carousel-slide
+            data-state="inactive"
+          >
+            <h2 class="c-slide__title">We are available all across the globe</h2>
+            <p class="c-slide__text">
+              With stores all over the world, it's easy for you to find furniture for your home or
+              place of business. Locally, we’re in most major cities throughout the country. Find
+              the branch nearest you using our store locator. Any questions? Don't hesitate to
+              contact us today.
+            </p>
+            <a class="c-slide__cta c-cta" href="#">
+              Shop now
+              <svg
+                class="c-cta__icon"
+                width="40"
+                height="12"
+                viewBox="0 0 40 12"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M34.05 0l5.481 5.527h.008v.008L40 6l-.461.465v.063l-.062-.001L34.049 12l-.662-.668 4.765-4.805H0v-1h38.206l-4.82-4.86L34.05 0z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+          </div>
+          <div
+            class="c-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="3 of 3"
+            data-carousel-slide
+            data-state="inactive"
+          >
+            <h2 class="c-slide__title">Manufactured with the best materials</h2>
+            <p class="c-slide__text">
+              Our modern furniture store provide a high level of quality. Our company has invested
+              in advanced technology to ensure that every product is made as perfect and as
+              consistent as possible. With three decades of experience in this industry, we
+              understand what customers want for their home and office.
+            </p>
+            <a class="c-slide__cta c-cta" href="#">
+              Shop now
+              <svg
+                class="c-cta__icon"
+                width="40"
+                height="12"
+                viewBox="0 0 40 12"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M34.05 0l5.481 5.527h.008v.008L40 6l-.461.465v.063l-.062-.001L34.049 12l-.662-.668 4.765-4.805H0v-1h38.206l-4.82-4.86L34.05 0z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+          </div>
         </div>
+
+        <p class="u-visually-hidden" aria-live="polite" data-carousel-status></p>
       </section>
 
       <section class="c-about o-grid" aria-labelledby="about-title">

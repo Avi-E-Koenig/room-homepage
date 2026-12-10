@@ -2,6 +2,7 @@
 @use '../tools/mixins' as *;
 
 .c-slide {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   gap: $space-200;
@@ -10,6 +11,20 @@
     justify-self: center;
     width: 100%;
     max-width: 25rem;
+  }
+}
+
+// Text fades out first, then the next slide's text fades in, so the two
+// never overlap; the photos cross-fade over the same total time
+.c-slide {
+  transition: opacity calc($fade-duration / 2) ease calc($fade-duration / 2);
+
+  &[data-state='inactive'] {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity calc($fade-duration / 2) ease,
+      visibility 0s linear calc($fade-duration / 2);
   }
 }
 

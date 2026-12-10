@@ -1,0 +1,25 @@
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
+
+// Previous / next buttons: 56px squares on mobile, 80px from tablet up
+.c-slider-controls {
+  display: flex;
+
+  // The buttons only work with JavaScript, which removes this attribute
+  &[hidden] {
+    display: none;
+  }
+}
+
+.c-slider-controls__button {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  color: $white;
+  background-color: $black;
+
+  @include mq(tablet) {
+    width: 5rem;
+  }
+}
