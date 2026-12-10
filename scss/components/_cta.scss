@@ -2,13 +2,15 @@
 @use '../tools/mixins' as *;
 
 // "Shop now" link with the long arrow. Mobile: arrow pushed to the right
-// edge; tablet and up: arrow right after the text.
+// edge; tablet and up: arrow right after the text. Hover: text and arrow
+// turn grey, #767676 instead of the design's #a0a0a0 so it still passes 4.5:1
 .c-cta {
   display: flex;
   flex-wrap: wrap; // at 200% text on a small screen the arrow drops below
   gap: $space-300;
   align-items: center;
   justify-content: space-between;
+  transition: color 0.2s ease;
 
   @include text-cta;
 
@@ -19,12 +21,6 @@
   @include mq(desktop) {
     gap: $space-400;
   }
-}
-
-// Design: text and arrow turn grey on hover. #767676 instead of the design's
-// #a0a0a0, so the hovered text still passes 4.5:1
-.c-cta {
-  transition: color 0.2s ease;
 
   &:hover,
   &:focus-visible {
