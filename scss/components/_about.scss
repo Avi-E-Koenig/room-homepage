@@ -1,0 +1,73 @@
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
+
+// Mobile and tablet: dark photo, text, light photo, stacked.
+// Desktop: one row on the shared grid, the text spanning the two middle columns.
+.c-about {
+  @include mq(desktop) {
+    grid-template-rows: minmax(16.625rem, auto); // 266px in the design
+  }
+}
+
+.c-about__image {
+  width: 100%;
+  object-fit: cover;
+  background-color: $grey-200;
+}
+
+.c-about__image--dark {
+  height: 14.875rem; // 238px
+
+  @include mq(tablet) {
+    height: 18.75rem; // 300px
+  }
+}
+
+.c-about__image--light {
+  height: 14.1875rem; // 227px
+
+  @include mq(tablet) {
+    height: 15.1875rem; // 243px
+  }
+}
+
+// After the modifiers, so it wins over their mobile and tablet heights
+.c-about__image--dark,
+.c-about__image--light {
+  @include mq(desktop) {
+    // contain: size stops the photo's own height from stretching the row,
+    // so the row is as tall as the text needs and the photo crops to it
+    height: 100%;
+    contain: size;
+  }
+}
+
+.c-about__body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-200;
+  padding: $space-600 $space-400;
+  background-color: $white;
+
+  @include mq(tablet) {
+    padding: $space-800;
+  }
+
+  @include mq(desktop) {
+    grid-column: 2 / 4;
+    justify-content: center;
+    padding: $space-600;
+  }
+}
+
+.c-about__title {
+  @include text-eyebrow;
+}
+
+.c-about__text {
+  color: $grey-600;
+
+  @include mq(desktop) {
+    max-width: 30.25rem; // 484px
+  }
+}
