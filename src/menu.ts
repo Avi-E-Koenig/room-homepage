@@ -5,6 +5,7 @@
 const dialog = document.querySelector<HTMLDialogElement>('[data-menu]');
 const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]');
 const closeButton = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+const desktopNav = document.querySelector<HTMLElement>('[data-desktop-nav]');
 const desktop = window.matchMedia('(min-width: 64em)');
 
 if (dialog && openButton && closeButton) {
@@ -19,8 +20,18 @@ if (dialog && openButton && closeButton) {
     if (event.target === dialog) dialog.close();
   });
 
-  // The menu button is hidden on desktop, so never leave the menu open there
+  // The menu button is hidden on desktop, so never leave the menu open there.
+  // close() returns focus to that hidden button, which would drop keyboard
+  // users at the top of the page, so focus moves to the same link in the
+  // desktop nav instead (or its current-page link).
   desktop.addEventListener('change', (event) => {
-    if (event.matches) dialog.close();
+    if (!event.matches || !dialog.open) return;
+    const focused = document.activeElement;
+    const wasInMenu = focused instanceof HTMLElement && dialog.contains(focused);
+    dialog.close();
+    if (!wasInMenu || !desktopNav) return;
+    const links = [...desktopNav.querySelectorAll<HTMLAnchorElement>('a')];
+    const same = links.find((link) => link.textContent === focused.textContent);
+    (same ?? desktopNav.querySelector<HTMLAnchorElement>('[aria-current="page"]'))?.focus();
   });
 }
