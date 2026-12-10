@@ -1,106 +1,190 @@
-# Frontend Mentor - Room homepage
+# Frontend Mentor - Room homepage solution
 
-![Design preview for the Room homepage coding challenge](preview.jpg)
+This is a solution to the [Room homepage challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/room-homepage-BtdBY_ENq). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [How the CSS is organised: ITCSS layers with BEM names](#how-the-css-is-organised-itcss-layers-with-bem-names)
+  - [Layout: one grid object for both rows](#layout-one-grid-object-for-both-rows)
+  - [The slider](#the-slider)
+  - [The mobile menu](#the-mobile-menu)
+  - [Motion](#motion)
+  - [Where I changed the design, and why](#where-i-changed-the-design-and-why)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+A furniture store homepage: a three-slide hero slider, a menu that opens as a modal on phones and tablets, and an About row of two photos around a text panel. Built for Frontend Mentor's Advanced CSS techniques path, to practise an ITCSS architecture in Sass and motion that respects `prefers-reduced-motion`.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this e-commerce homepage and get it looking as close to the design as possible.
+Users should be able to:
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
-
+- Navigate the slider using either their mouse/trackpad or keyboard
 - View the optimal layout for the site depending on their device's screen size
 - See hover states for all interactive elements on the page
-- Navigate the slider using either their mouse/trackpad or keyboard
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The Room homepage at desktop width: hero photo with the header, the first slide's text panel and slider buttons, and the About row](./screenshot.jpg)
 
-## Where to find everything
+<img src="./screenshot-mobile.jpg" alt="The Room homepage on a 375px phone" width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig/solutions)
+- Repository URL: [github.com/Avi-E-Koenig/room-homepage](https://github.com/Avi-E-Koenig/room-homepage)
+- Live Site URL: [avi-e-koenig.github.io/room-homepage](https://avi-e-koenig.github.io/room-homepage/)
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+Colours, type presets, spacing and every box size come from the Figma file. It has tablet frames (768px) as well as mobile (375px) and desktop (1440px), plus an active-states frame and a menu frame for each small size, so the page has three layouts and each was compared with its frame.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5: `<header>` with the nav, `<main>` with a visually hidden `<h1>` and two labelled `<section>`s, a `<footer>`
+- Sass modules (`@use`, no `@import`) in an ITCSS structure, BEM class names with ITCSS namespaces (`o-`, `c-`, `u-`)
+- CSS Grid for both page rows, Flexbox inside the blocks
+- TypeScript for the slider and the menu (two small modules, compiled with `tsc`)
+- A native `<dialog>` for the mobile and tablet menu
+- League Spartan, self-hosted as one variable-weight file (SIL OFL, from Fontsource)
+- Stylelint (`stylelint-config-standard-scss`) and Prettier
+- GitHub Actions to build and deploy to GitHub Pages
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Running it locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+The compiled CSS and JS go to `build/`, which the supplied `.gitignore` ignores, so build it first:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```bash
+npm ci
+npm run build
+npm run lint:css
+npm run serve
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+### How the CSS is organised: ITCSS layers with BEM names
 
-## Building your project
+ITCSS ("Inverted Triangle CSS") sorts rules from far-reaching and low-specificity to narrow and explicit. Each layer is a folder, and `scss/main.scss` loads them in that order, so the `@use` order is the cascade order:
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+```scss
+@use 'generic/font-face';
+@use 'generic/reset';
+@use 'elements/page';
+@use 'objects/grid';
+@use 'components/site-header';
+// …one partial per component…
+@use 'utilities/visually-hidden';
+```
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+| Layer      | Folder        | What lives there                                                                                                                             | Outputs CSS? |
+| ---------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| Settings   | `settings/`   | The Figma tokens as Sass variables: colours, spacing, fade duration, breakpoints                                                             | no           |
+| Tools      | `tools/`      | Mixins: `mq()` and `mq-below()` breakpoints, the five Figma text presets, the hover bar                                                      | no           |
+| Generic    | `generic/`    | `@font-face`, box-sizing, the reset, the reduced-motion rule                                                                                 | yes          |
+| Elements   | `elements/`   | Bare elements only: `body`, `a`, `h2`, the one `:focus-visible` ring                                                                         | yes          |
+| Objects    | `objects/`    | `.o-grid`, the four-column layout both rows share. It knows nothing about what goes in it                                                    | yes          |
+| Components | `components/` | One partial per BEM block: `c-site-header`, `c-nav`, `c-menu`, `c-hero`, `c-slide`, `c-slider-controls`, `c-cta`, `c-about`, `c-attribution` | yes          |
+| Utilities  | `utilities/`  | `.u-visually-hidden`, the only rule meant to win over everything                                                                             | yes          |
 
-## Deploying your project
+The prefixes say what kind of class you are looking at: `o-` is layout with no look, so it can be reused anywhere; `c-` is a styled piece of UI; `u-` is a single-purpose helper. Behaviour hooks are `data-` attributes (`data-carousel`, `data-menu`), never classes, so restyling can't break the JavaScript. Slide state is `data-state="active" | "inactive"`, set in the HTML and switched by the script.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+Everything in `settings/` is a Sass variable, because nothing changes at runtime. Settings and tools produce no CSS on their own; each partial `@use`s the ones it needs.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+### Layout: one grid object for both rows
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+At 1440px the design's columns are 420 | 420 | 160 | 440. The 160px column is exactly the two 80px slider buttons, and the hero photo (840px) ends where the About row's light photo begins. So `.o-grid` defines one template on desktop:
 
-## Create a custom `README.md`
+```scss
+grid-template-columns: minmax(0, 420fr) minmax(0, 420fr) 10rem minmax(0, 440fr);
+```
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+The hero places the photo on columns 1–2 and the text panel on 3–4, with the buttons in column 3 of the second row, on top of the panel. The About row places the dark photo on column 1, the text on 2–3 and the light photo on 4. The button column is fixed and the other three share the rest in the design's proportions, so both rows line up at any desktop width. Below 1024px everything stacks in one column.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+Two details keep the rows' heights coming from their text, not their photos: the hero photos are absolutely positioned inside their box, and the About photos use `contain: size`, so their own height doesn't push the row taller. The photos crop with `object-fit: cover`.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### The slider
 
-## Submitting your solution
+It follows the [WAI-ARIA carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) without auto-rotation:
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- The hero is a `<section>` with `aria-roledescription="carousel"`, and each slide is a group with `aria-roledescription="slide"` and the label "1 of 3".
+- The Previous and Next buttons come before the slides in the source, as the pattern recommends, and the slides wrap both ways (3 → 1, 1 → 3).
+- With focus anywhere in the slider, the Left and Right arrow keys change the slide too. Alt, Ctrl and Cmd combinations are left alone, so Alt+← still goes back.
+- A polite live region says "Slide 2 of 3: We are available all across the globe". Reading out the whole slide on every click would be too long.
+- Hidden slides get `visibility: hidden`, which takes their headings, text and "Shop now" links out of the accessibility tree and the tab order.
+- All three slides sit in one grid cell, so the panel is as tall as the longest slide and the page below never jumps when the slide changes.
+- Without JavaScript the HTML already marks slide 1 active and the buttons stay `hidden`, so the page shows one complete slide.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+Each slide's heading is an `<h2>`. Only one is visible at a time, and three `<h1>`s would break the outline, so the page has one visually hidden `<h1>`: "Room: modern furniture for every space".
 
-## Sharing your solution
+### The mobile menu
 
-There are multiple places you can share your solution:
+Below 1024px the menu button opens a `<dialog>` with `showModal()`. The browser handles the focus trap, Escape and returning focus to the button. The dim layer from the design is the dialog's `::backdrop`, and clicking it closes the menu. Widening the window to desktop closes it too, because the button is hidden there. Without JavaScript the header keeps its nav at every width.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Motion
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+Following the path's animations article:
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+- Only `opacity`, `visibility`, `color` and `background-color` animate, so the browser never has to recalculate layout.
+- The photos cross-fade over 0.6s. The text fades out in 0.3s and the next slide's text fades in over the next 0.3s, so two paragraphs never overlap. `visibility` waits for the fade-out before it hides the old slide.
+- The menu fades in using `@starting-style`.
+- Hover effects fade over 0.2s and also show on `:focus-visible`.
+- One rule in `generic/_reset.scss` sets every transition to 0s under `prefers-reduced-motion: reduce`. The slide still changes and is still announced, it just doesn't fade.
 
-## Got feedback for us?
+### Where I changed the design, and why
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+All three changes fix a measured WCAG AA failure; everything else matches the Figma file.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+- **Body text and the "Shop now" hover are #767676, not #a0a0a0.** The design's grey is 2.61:1 on white, and 16px text needs 4.5:1. #767676 is 4.54:1, the lightest grey that passes.
+- **A soft dark band over the top of the hero photos.** The white nav over the light wall in slide 1 measured 1.9:1, and 3.9:1 on slide 2. A black gradient, 40% for the top 80px and fading out by 160px, lifts the worst nav pixel to 4.7:1 at every width from 1024px to 1920px, and also helps the white menu icon on phones. The rest of each photo is unchanged.
+- **The menu's × is grey #767676 and turns black on hover.** The design draws it at 20% black (about 1.6:1), and icons need 3:1.
 
-**Have fun building!** 🚀
+### What I learned
+
+**ITCSS is about specificity, not folders.** Each layer may only be as specific as, or more specific than, the one before. The utility class goes last, so it wins without `!important`, and the components never fight the reset.
+
+**One object can serve two unrelated rows.** I first planned separate grids for the hero and the About row. Seeing that the 160px button column is the seam between both rows meant one shared `.o-grid` template, and the components only choose their columns.
+
+**A shared grid cell is the simplest slide stack.** Placing every slide in `grid-area: 1 / 1` stacks them with no absolute positioning, and the cell is sized by the tallest slide, so nothing below shifts.
+
+### What tripped me up
+
+- **The photos covered the slider buttons on mobile.** The photos are absolutely positioned, so they painted over the buttons sharing their grid cell, and a click on "Previous" hit the photo. Grid items accept `z-index` without `position`, so `z-index: 1` on the controls fixed both mobile and desktop (where the white text panel comes after them in the source).
+- **The logo shrank to 0px at 200% text size on a 320px screen.** The reset's `img { max-width: 100% }` made the logo count as 0px wide in the header's `1fr auto 1fr` grid once the 1fr columns needed all the room. The logo has a fixed size, so it opts out with `max-width: none`.
+- **The page scrolled sideways at 200% text size.** The grid's one column was `auto`, so it grew to fit "SHOP NOW" with its 12.5px letter-spacing. `minmax(0, 1fr)`, a wrapping "Shop now" row and `overflow-wrap: anywhere` on headings fixed it.
+
+### Checks
+
+- Every plain text colour passes WCAG AA. The nav over the three photos was measured pixel by pixel behind the glyphs at 1024px, 1440px and 1920px: the lowest ratio is 4.71:1.
+- Behaviour tests in Chromium, Firefox and WebKit: slider buttons, arrow keys, wrapping, the live announcement, only the active slide's link in the tab order, the buttons clickable over the photo on mobile; the menu opens with Enter, keeps Tab inside, and closes with Escape (focus back on the button), the ×, the backdrop or widening to desktop; without JavaScript, one slide and the header nav.
+- axe-core (WCAG 2.2 A/AA and best practices): no violations at 375px, 768px and 1440px, with the menu open, and on slide 2.
+- A sweep from 320px to 1920px in Chromium, Firefox and WebKit, with landscape phones, 200% and 400% zoom and 20px and 32px root fonts: no sideways scroll and no covered links.
+- html-validate and Stylelint: no errors.
+
+### Continued development
+
+- Try CSS cascade layers (`@layer generic, elements, objects, components, utilities`) so the browser enforces the ITCSS order, not just the `@use` order.
+- Swipe gestures for the slider on touch screens.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose the stack (Sass + TypeScript rather than React), ITCSS with BEM, the slider and menu patterns, and each change from the design. Claude read the values from the Figma file and drafted the markup, Sass, scripts and this README.
+- Scripted checks compared the build with the design, ran axe-core and html-validate, measured contrast over the photos, ran the behaviour tests and swept screen sizes, zoom and text size in three browser engines.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
