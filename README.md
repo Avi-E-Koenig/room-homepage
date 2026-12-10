@@ -130,7 +130,9 @@ Each slide's heading is an `<h2>`. Only one is visible at a time, and three `<h1
 
 ### The mobile menu
 
-Below 1024px the menu button opens a `<dialog>` with `showModal()`. The browser handles the focus trap, Escape and returning focus to the button. The dim layer from the design is the dialog's `::backdrop`, and clicking it closes the menu. Widening the window to desktop closes it too, because the button is hidden there. Without JavaScript the header keeps its nav at every width.
+Below 1024px the menu button opens a `<dialog>` with `showModal()`. The browser handles the focus trap, Escape and returning focus to the button. The dim layer from the design is the dialog's `::backdrop`, and clicking it closes the menu. Widening the window to desktop closes it too, because the button is hidden there. Closing would send focus back to that hidden button, so focus moves to the same link in the desktop nav instead. Without JavaScript the header keeps its nav at every width.
+
+The four links are written twice in the HTML: once in the header for desktop and no-JS, once in the dialog. I kept that on purpose. Building one list from the other in JavaScript would leave the no-JS page without a nav, and moving one `<nav>` element in and out of the dialog would make the markup depend on the script. With four static links, keeping the two copies in step costs less than either of those.
 
 ### Motion
 
