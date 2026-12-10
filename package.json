@@ -1,0 +1,22 @@
+{
+  "name": "room-homepage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass --no-source-map scss/main.scss build/css/main.css",
+    "build:js": "tsc -p tsconfig.json",
+    "watch:css": "sass --watch scss/main.scss build/css/main.css",
+    "watch:js": "tsc -p tsconfig.json --watch",
+    "lint:css": "stylelint \"scss/**/*.scss\"",
+    "serve": "browser-sync start --server --files \"index.html, build/css/*.css, build/js/*.js\""
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "prettier": "^3.10.2",
+    "sass": "^1.108.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "typescript": "^7.0.2"
+  }
+}
