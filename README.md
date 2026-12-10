@@ -44,7 +44,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Room homepage with ITCSS in Sass, an APG carousel and a dialog menu](https://www.frontendmentor.io/solutions/room-homepage-with-itcss-in-sass-an-apg-carousel-and-a-dialog-menu-l0xguMLh3i)
 - Repository URL: [github.com/Avi-E-Koenig/room-homepage](https://github.com/Avi-E-Koenig/room-homepage)
 - Live Site URL: [avi-e-koenig.github.io/room-homepage](https://avi-e-koenig.github.io/room-homepage/)
 
