@@ -1,6 +1,6 @@
 // APG carousel (https://www.w3.org/WAI/ARIA/apg/patterns/carousel/), without
 // auto-rotation: Previous / Next buttons, Left / Right arrow keys while focus
-// is inside the carousel, wrapping from the last slide to the first and back.
+// is on those buttons, wrapping from the last slide to the first and back.
 // The HTML marks slide 1 active, so without JavaScript the page shows slide 1.
 const carousel = document.querySelector<HTMLElement>('[data-carousel]');
 
@@ -38,7 +38,9 @@ function setUpCarousel(root: HTMLElement): void {
   previous.addEventListener('click', () => show(current - 1));
   next.addEventListener('click', () => show(current + 1));
 
-  root.addEventListener('keydown', (event) => {
+  // Arrows only on the buttons: on a slide's "Shop now" link they would hide
+  // that slide (visibility: hidden) under focus and drop focus to <body>
+  controls.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return; // keep browser shortcuts (Alt+← = back)
     if (event.key === 'ArrowLeft') show(current - 1);
     else if (event.key === 'ArrowRight') show(current + 1);

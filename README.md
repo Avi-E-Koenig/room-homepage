@@ -120,7 +120,7 @@ It follows the [WAI-ARIA carousel pattern](https://www.w3.org/WAI/ARIA/apg/patte
 
 - The hero is a `<section>` with `aria-roledescription="carousel"`, and each slide is a group with `aria-roledescription="slide"` and the label "1 of 3".
 - The Previous and Next buttons come before the slides in the source, as the pattern recommends, and the slides wrap both ways (3 → 1, 1 → 3).
-- With focus anywhere in the slider, the Left and Right arrow keys change the slide too. Alt, Ctrl and Cmd combinations are left alone, so Alt+← still goes back.
+- With focus on the Previous or Next button, the Left and Right arrow keys change the slide too. Alt, Ctrl and Cmd combinations are left alone, so Alt+← still goes back. They used to work anywhere in the slider, but pressing one on a slide's "Shop now" link hid that slide with the link still focused, and focus fell back to the top of the page (found in a community review).
 - A polite live region says "Slide 2 of 3: We are available all across the globe". Reading out the whole slide on every click would be too long.
 - Hidden slides get `visibility: hidden`, which takes their headings, text and "Shop now" links out of the accessibility tree and the tab order.
 - All three slides sit in one grid cell, so the panel is as tall as the longest slide and the page below never jumps when the slide changes.
