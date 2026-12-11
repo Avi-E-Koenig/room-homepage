@@ -114,6 +114,8 @@ The hero places the photo on columns 1–2 and the text panel on 3–4, with the
 
 Two details keep the rows' heights coming from their text, not their photos: the hero photos are absolutely positioned inside their box, and the About photos use `contain: size`, so their own height doesn't push the row taller. The photos crop with `object-fit: cover`.
 
+The hero photos come in two crops: the mobile files frame the scene wider, the desktop files closer. That's art direction, so each photo is a `<picture>` with a `(min-width: 48em)` source for the desktop crop. An `srcset` with width descriptors (my first version) lets the browser choose by pixel density, so 2x and 3x phones skipped the 375px mobile file and downloaded the desktop crop (found in a community review). The trade-off: the mobile files are only 375px wide, so on high-density phones they look a little soft.
+
 ### The slider
 
 It follows the [WAI-ARIA carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) without auto-rotation:

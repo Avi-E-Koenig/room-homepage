@@ -89,40 +89,59 @@
         aria-label="Featured collections"
         data-carousel
       >
+        <!-- Art direction: phones get the mobile crop (wider framing), tablet and up the desktop one -->
         <div class="c-hero__media">
-          <img
-            class="c-hero__image"
-            src="./images/desktop-image-hero-1.jpg"
-            srcset="./images/mobile-image-hero-1.jpg 375w, ./images/desktop-image-hero-1.jpg 840w"
-            sizes="(min-width: 64em) 58vw, 100vw"
-            alt="White chairs around a wooden dining table with a bonsai on it"
-            width="840"
-            height="534"
-            data-carousel-image
-            data-state="active"
-          />
-          <img
-            class="c-hero__image"
-            src="./images/desktop-image-hero-2.jpg"
-            srcset="./images/mobile-image-hero-2.jpg 375w, ./images/desktop-image-hero-2.jpg 840w"
-            sizes="(min-width: 64em) 58vw, 100vw"
-            alt="A yellow chair and two pale chairs against a grey wall"
-            width="840"
-            height="534"
-            data-carousel-image
-            data-state="inactive"
-          />
-          <img
-            class="c-hero__image"
-            src="./images/desktop-image-hero-3.jpg"
-            srcset="./images/mobile-image-hero-3.jpg 375w, ./images/desktop-image-hero-3.jpg 840w"
-            sizes="(min-width: 64em) 58vw, 100vw"
-            alt="A black folding chair in a dark studio"
-            width="840"
-            height="534"
-            data-carousel-image
-            data-state="inactive"
-          />
+          <picture>
+            <source
+              media="(min-width: 48em)"
+              srcset="./images/desktop-image-hero-1.jpg"
+              width="840"
+              height="534"
+            />
+            <img
+              class="c-hero__image"
+              src="./images/mobile-image-hero-1.jpg"
+              alt="White chairs around a wooden dining table with a bonsai on it"
+              width="375"
+              height="360"
+              data-carousel-image
+              data-state="active"
+            />
+          </picture>
+          <picture>
+            <source
+              media="(min-width: 48em)"
+              srcset="./images/desktop-image-hero-2.jpg"
+              width="840"
+              height="534"
+            />
+            <img
+              class="c-hero__image"
+              src="./images/mobile-image-hero-2.jpg"
+              alt="A yellow chair and two pale chairs against a grey wall"
+              width="375"
+              height="360"
+              data-carousel-image
+              data-state="inactive"
+            />
+          </picture>
+          <picture>
+            <source
+              media="(min-width: 48em)"
+              srcset="./images/desktop-image-hero-3.jpg"
+              width="840"
+              height="534"
+            />
+            <img
+              class="c-hero__image"
+              src="./images/mobile-image-hero-3.jpg"
+              alt="A black folding chair in a dark studio"
+              width="375"
+              height="360"
+              data-carousel-image
+              data-state="inactive"
+            />
+          </picture>
         </div>
 
         <!-- Controls come before the slides, as the APG carousel pattern recommends -->
